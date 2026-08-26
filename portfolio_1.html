@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masruj Islam — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E14;
+    --bg-surface: #12151F;
+    --bg-terminal: #0F131A;
+    --border: #232838;
+    --text: #E7E5E0;
+    --text-muted: #8891A5;
+    --accent: #E8A33D;
+    --accent-soft: rgba(232,163,61,0.12);
+    --accent-2: #5FB8B0;
+    --red: #E1615C;
+    --yellow: #E8B93D;
+    --green: #6FCF97;
+    --radius: 10px;
+    --maxw: 860px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(232,163,61,0.05), transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(95,184,176,0.05), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  h1,h2,h3{
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+
+  a{ color: var(--accent-2); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    display:flex;
+    justify-content:center;
+    background: rgba(11,14,20,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    width:100%;
+    max-width: 960px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .nav-brand{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .nav-brand .dot{ color: var(--accent); }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    list-style:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .nav-links a{ color: var(--text-muted); }
+  .nav-links a:hover{ color: var(--accent); text-decoration:none; }
+
+  @media (max-width: 640px){
+    .nav-links{ gap: 16px; font-size: 0.78rem; }
+  }
+
+  /* ---------- LAYOUT ---------- */
+  section{
+    position: relative;
+    z-index:1;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 110px 24px 40px;
+  }
+  section + section{ padding-top: 90px; }
+
+  .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-2);
+    margin-bottom: 14px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .label::before{ content:"//"; color: var(--text-muted); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding-top: 150px; }
+
+  .terminal{
+    background: var(--bg-terminal);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-bar span{
+    width:11px; height:11px; border-radius:50%;
+  }
+  .terminal-bar .r{ background: var(--red); }
+  .terminal-bar .y{ background: var(--yellow); }
+  .terminal-bar .g{ background: var(--green); }
+  .terminal-title{
+    margin-left: 8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .terminal-body{
+    padding: 28px 24px 32px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+  }
+  .terminal-line{ color: var(--text-muted); margin-bottom: 6px; }
+  .terminal-line .prompt{ color: var(--accent); }
+  #typed-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+    min-height: 1.2em;
+  }
+  .cursor{
+    display:inline-block;
+    width: 3px;
+    background: var(--accent);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-role{
+    color: var(--accent-2);
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+  .hero-desc{
+    color: var(--text-muted);
+    max-width: 560px;
+    font-size: 1rem;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    padding: 11px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: border-color .2s, transform .2s, background .2s;
+  }
+  .btn:hover{ text-decoration:none; transform: translateY(-2px); }
+  .btn-primary{
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-primary:hover{ background: rgba(232,163,61,0.2); }
+  .btn-ghost:hover{ border-color: var(--accent-2); color: var(--accent-2); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 700px){
+    .about-grid{ grid-template-columns: 1fr; }
+  }
+  .about-text p{ color: var(--text-muted); margin-bottom: 14px; }
+  .about-text strong{ color: var(--text); font-weight: 500; }
+
+  .stack-card{
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .stack-card .kw{ color: var(--accent-2); }
+  .stack-card .var{ color: var(--text); }
+  .stack-card .str{ color: var(--accent); }
+  .stack-card .arr{ padding-left: 18px; color: var(--text-muted); line-height: 1.9; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-grid{
+    display:grid;
+    gap: 16px;
+  }
+  .exp-item{
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent-2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+  .exp-top{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .exp-top h3{ font-size: 1.05rem; font-weight: 600; }
+  .exp-org{ color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; }
+  .exp-period{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+  .exp-item p{ color: var(--text-muted); font-size: 0.9rem; }
+
+  /* ---------- WORK ---------- */
+  .work-grid{
+    display:grid;
+    gap: 18px;
+  }
+  .project{
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .project.in-view{ opacity:1; transform: translateY(0); }
+  .project:hover{
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px -18px rgba(232,163,61,0.25);
+  }
+  .project-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .project-top h3{ font-size: 1.15rem; font-weight: 600; }
+  .project-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-2);
+    background: rgba(95,184,176,0.1);
+    border: 1px solid rgba(95,184,176,0.3);
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .project p{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px; }
+  .project-meta{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .project-meta .tools{ display:flex; align-items:center; gap:6px; }
+  .project-meta .swatch{ width:8px; height:8px; border-radius:50%; background: var(--accent); }
+  .project-link{ color: var(--accent-2); }
+  .project-link:hover{ color: var(--accent); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+  }
+  .contact-card .brace{ color: var(--text-muted); }
+  .contact-row{ padding-left: 20px; line-height: 2.1; }
+  .contact-row .key{ color: var(--accent-2); }
+  .contact-row .val a{ color: var(--accent); }
+
+  footer{
+    text-align:center;
+    padding: 40px 24px 60px;
+    color: var(--text-muted);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .cursor{ animation: none; }
+    .project{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">masruj<span class="dot">.</span>islam</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#work">work</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="r"></span><span class="y"></span><span class="g"></span>
+      <span class="terminal-title">~/masruj</span>
+    </div>
+    <div class="terminal-body">
+      <div id="typed-name"><span class="cursor">&nbsp;</span></div>
+      <div class="hero-role">Data Analyst</div>
+      <p class="hero-desc">I turn raw operational and transactional data into forecasts, dashboards, and decisions. Currently studying Digital Business &amp; Innovation at Tokyo International University, and a designer by hobby who loves to create — from bilingual event content to clean, considered interfaces like this one.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">./view-work</a>
+        <a href="#contact" class="btn btn-ghost">./get-in-touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="label">about</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Bachelor's student in Digital Business &amp; Innovation at Tokyo International University, focused on data analytics, business intelligence, and customer analytics. <strong>I like turning messy transactional data into forecasts and dashboards that people can actually act on.</strong></p>
+      <p>Before starting my degree, I spent four years running my own e-commerce business, Candle Cup BD, where I owned everything from demand planning to sales tracking — and grew monthly revenue by 250% through data-driven decisions.</p>
+    </div>
+    <div>
+      <div class="label">skills</div>
+      <div class="stack-card">
+        <div>[</div>
+        <div class="arr">
+          <span class="str">"Python (pandas, NumPy, scikit-learn)"</span>,<br>
+          <span class="str">"SQL"</span>,<br>
+          <span class="str">"Power BI"</span>,<br>
+          <span class="str">"Excel"</span>,<br>
+          <span class="str">"Prophet / Forecasting"</span>,<br>
+          <span class="str">"Jupyter Notebook"</span>
+        </div>
+        <div>]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="label">experience</div>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-top">
+        <h3>Business Owner — Candle Cup BD</h3>
+        <span class="exp-period">2020 – 2024</span>
+      </div>
+      <div class="exp-org">Dhaka, Bangladesh</div>
+      <p>Owned and managed end-to-end operations of an e-commerce business — demand planning, sales tracking, and performance analysis. Led data-driven initiatives that improved monthly revenue by 250%, and designed reporting frameworks to monitor customer behavior and campaign performance.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-top">
+        <h3>Head of Design Committee — TEDxTIU</h3>
+        <span class="exp-period">Apr 2025 – Present</span>
+      </div>
+      <div class="exp-org">Ikebukuro, Tokyo</div>
+      <p>Lead the design committee for TEDxTIU, directing a small team on bilingual content and visual communication for events with 100+ attendees. Coordinate closely with organizers and volunteers to keep messaging clear and consistent across languages and cultures — from stage to social media.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="label">work</div>
+  <div class="work-grid">
+
+    <div class="project">
+      <div class="project-top">
+        <h3>Executive Sales Dashboard</h3>
+        <span class="project-tag">2026</span>
+      </div>
+      <p>End-to-end analytics project on a real Brazilian e-commerce dataset (~100K orders). Modeled and joined relational data in SQL, then built an executive dashboard in Power BI with custom DAX measures covering revenue trends, category and regional performance, and delivery/review metrics. Tested a hypothesis on shipping cost vs. customer satisfaction — found no meaningful correlation, a reminder that not every intuitive assumption holds up in the data.</p>
+      <div class="project-meta">
+        <span class="tools"><span class="swatch"></span>SQL · Power BI · DAX</span>
+        <a class="project-link" href="https://github.com/Nafy031/Executive-Sales-Dashboard" target="_blank" rel="noopener">view on github →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>Customer Purchase Analytics</h3>
+        <span class="project-tag">2025</span>
+      </div>
+      <p>A one-year retail customer data analysis project on live e-commerce operational data. Standardized and merged monthly datasets, automated data cleaning workflows, and built visual reports to support business decision-making — owned end-to-end from collection to reporting.</p>
+      <div class="project-meta">
+        <span class="tools"><span class="swatch"></span>Python · pandas · matplotlib · Excel</span>
+        <a class="project-link" href="https://github.com/Nafy031/customer-purchase-analytics" target="_blank" rel="noopener">view on github →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>RFM Customer Segmentation</h3>
+        <span class="project-tag">2025</span>
+      </div>
+      <p>Extracted and transformed transactional data using custom SQL queries, then built RFM and clustering-based segmentation models to support targeted marketing and operational strategy — with visuals designed to communicate findings to non-technical stakeholders.</p>
+      <div class="project-meta">
+        <span class="tools"><span class="swatch"></span>SQL · Python · pandas</span>
+        <a class="project-link" href="https://github.com/Nafy031/RFM-Project" target="_blank" rel="noopener">view on github →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <h3>Retail Sales Forecast Dashboard</h3>
+        <span class="project-tag">2025</span>
+      </div>
+      <p>Built category-level sales forecasting models with Prophet to support capacity and inventory planning, then built an interactive Power BI dashboard with KPIs, slicers, and seasonality breakdowns for decision support.</p>
+      <div class="project-meta">
+        <span class="tools"><span class="swatch"></span>Python · Prophet · Power BI</span>
+        <a class="project-link" href="https://github.com/Nafy031/retail-sales-forecast-dashboard" target="_blank" rel="noopener">view on github →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="label">contact</div>
+  <div class="contact-card">
+    <div class="brace">{</div>
+    <div class="contact-row"><span class="key">email</span>: <span class="val"><a href="mailto:masrujislam@gmail.com">"masrujislam@gmail.com"</a></span>,</div>
+    <div class="contact-row"><span class="key">github</span>: <span class="val"><a href="https://github.com/Nafy031" target="_blank" rel="noopener">"github.com/Nafy031"</a></span>,</div>
+    <div class="contact-row"><span class="key">linkedin</span>: <span class="val"><a href="#">"add-your-linkedin-url"</a></span></div>
+    <div class="brace">}</div>
+  </div>
+</section>
+
+<footer>
+  built by masruj islam — 2026
+</footer>
+
+<script>
+  // Typewriter effect for hero name
+  (function(){
+    var target = document.getElementById('typed-name');
+    var text = "Masruj Islam";
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(reduced){
+      target.innerHTML = text;
+      return;
+    }
+
+    var i = 0;
+    function type(){
+      if(i <= text.length){
+        target.innerHTML = text.slice(0,i) + '<span class="cursor">&nbsp;</span>';
+        i++;
+        setTimeout(type, 70);
+      }
+    }
+    setTimeout(type, 400);
+  })();
+
+  // Scroll reveal for project cards
+  (function(){
+    var items = document.querySelectorAll('.project');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function(el){ obs.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
