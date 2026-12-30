@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Masruj Islam — Data Analyst</title>
+<meta name="description" content="Portfolio of Masruj Islam — Data Analyst specializing in Power BI, SQL, Python, and operational analytics.">
+<meta property="og:title" content="Masruj Islam — Data Analyst">
+<meta property="og:description" content="I turn raw operational and transactional data into forecasts, dashboards, and decisions.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -306,6 +310,11 @@
     border-radius: 20px;
     white-space: nowrap;
   }
+  .project-tag.featured{
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: rgba(232,163,61,0.35);
+  }
   .project p{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px; }
   .project-meta{
     display:flex;
@@ -321,6 +330,94 @@
   .project-meta .swatch{ width:8px; height:8px; border-radius:50%; background: var(--accent); }
   .project-link{ color: var(--accent-2); }
   .project-link:hover{ color: var(--accent); }
+
+  /* ---------- DASHBOARD PREVIEW GALLERY ---------- */
+  .preview-gallery{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0 18px;
+  }
+  @media (max-width: 640px){
+    .preview-gallery{ grid-template-columns: 1fr; }
+  }
+  .preview-thumb{
+    background: var(--bg-terminal);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: border-color .2s, transform .2s;
+  }
+  .preview-thumb:hover{
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .preview-thumb img{
+    display:block;
+    width:100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #0F131A;
+  }
+  .preview-caption{
+    display:block;
+    padding: 7px 10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    display:none;
+    position: fixed;
+    inset:0;
+    z-index: 200;
+    background: rgba(11,14,20,0.92);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox-inner{
+    max-width: 960px;
+    width: 100%;
+    position: relative;
+  }
+  .lightbox-inner img{
+    width:100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+  .lightbox-caption{
+    margin-top: 10px;
+    text-align: center;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .lightbox-close{
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lightbox-close:hover{ border-color: var(--accent); color: var(--accent); }
 
   /* ---------- CONTACT ---------- */
   .contact-card{
@@ -372,7 +469,7 @@
       <span class="terminal-title">~/masruj</span>
     </div>
     <div class="terminal-body">
-      <div id="typed-name"><span class="cursor">&nbsp;</span></div>
+      <div id="typed-name" aria-label="Masruj Islam"><span class="cursor">&nbsp;</span></div>
       <div class="hero-role">Data Analyst</div>
       <p class="hero-desc">I turn raw operational and transactional data into forecasts, dashboards, and decisions. Currently studying Digital Business &amp; Innovation at Tokyo International University, and a designer by hobby who loves to create — from bilingual event content to clean, considered interfaces like this one.</p>
       <div class="hero-cta">
@@ -397,8 +494,9 @@
         <div class="arr">
           <span class="str">"Python (pandas, NumPy, scikit-learn)"</span>,<br>
           <span class="str">"SQL"</span>,<br>
-          <span class="str">"Power BI"</span>,<br>
-          <span class="str">"Excel"</span>,<br>
+          <span class="str">"Power BI &amp; DAX"</span>,<br>
+          <span class="str">"Data Modeling"</span>,<br>
+          <span class="str">"Excel &amp; Google Sheets"</span>,<br>
           <span class="str">"Prophet / Forecasting"</span>,<br>
           <span class="str">"Jupyter Notebook"</span>
         </div>
@@ -433,6 +531,32 @@
 <section id="work">
   <div class="label">work</div>
   <div class="work-grid">
+
+    <div class="project">
+      <div class="project-top">
+        <h3>Netflix Global Pulse Dashboard</h3>
+        <span class="project-tag featured">2026 · featured</span>
+      </div>
+      <p>Dark-themed three-page interactive Power BI dashboard exploring Netflix global viewing data (2021–2026) cleaned in Google Sheets. Features synced Film/TV Show and year button filters, <code>show_title</code> search, custom DAX measures, and four core KPIs (Total Titles, Total Views, #1 Global Hits, and Repeat Hit Rate) across Global Pulse, Binge-O-Meter, and Hall of Fame views.</p>
+      <div class="preview-gallery" aria-label="Netflix dashboard previews">
+        <button type="button" class="preview-thumb" data-src="assets/Global-Pulse.png" data-caption="Global Pulse — Overview &amp; KPIs">
+          <img src="assets/Global-Pulse.png" alt="Netflix Global Pulse overview dashboard page" loading="lazy">
+          <span class="preview-caption">01 · Global Pulse</span>
+        </button>
+        <button type="button" class="preview-thumb" data-src="assets/Binge-O-Meter.png" data-caption="Binge-O-Meter — Engagement &amp; Trends">
+          <img src="assets/Binge-O-Meter.png" alt="Netflix Binge-O-Meter dashboard page" loading="lazy">
+          <span class="preview-caption">02 · Binge-O-Meter</span>
+        </button>
+        <button type="button" class="preview-thumb" data-src="assets/Hall-of-Fame.png" data-caption="Hall of Fame — Top Hits &amp; Repeat Performers">
+          <img src="assets/nHall-of-Fame.png" alt="Netflix Hall of Fame dashboard page" loading="lazy">
+          <span class="preview-caption">03 · Hall of Fame</span>
+        </button>
+      </div>
+      <div class="project-meta">
+        <span class="tools"><span class="swatch"></span>Power BI · DAX · Google Sheets</span>
+        <a class="project-link" href="https://github.com/Nafy031/netflix-power-bi-dashboard" target="_blank" rel="noopener">view on github →</a>
+      </div>
+    </div>
 
     <div class="project">
       <div class="project-top">
@@ -491,10 +615,18 @@
     <div class="brace">{</div>
     <div class="contact-row"><span class="key">email</span>: <span class="val"><a href="mailto:masrujislam@gmail.com">"masrujislam@gmail.com"</a></span>,</div>
     <div class="contact-row"><span class="key">github</span>: <span class="val"><a href="https://github.com/Nafy031" target="_blank" rel="noopener">"github.com/Nafy031"</a></span>,</div>
-    <div class="contact-row"><span class="key">linkedin</span>: <span class="val"><a href="#">"add-your-linkedin-url"</a></span></div>
+    <div class="contact-row"><span class="key">linkedin</span>: <span class="val"><a href="https://www.linkedin.com/in/masruj-islam/" target="_blank" rel="noopener">"linkedin.com/in/masruj-islam"</a></span></div>
     <div class="brace">}</div>
   </div>
 </section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Dashboard preview">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightbox-close">close [esc]</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
 
 <footer>
   built by masruj islam — 2026
@@ -523,9 +655,16 @@
     setTimeout(type, 400);
   })();
 
-  // Scroll reveal for project cards
+  // Scroll reveal for project cards with viewport fallback
   (function(){
     var items = document.querySelectorAll('.project');
+    function revealVisible(){
+      items.forEach(function(el){
+        if(el.getBoundingClientRect().top < window.innerHeight * 0.95){
+          el.classList.add('in-view');
+        }
+      });
+    }
     if(!('IntersectionObserver' in window)){
       items.forEach(function(el){ el.classList.add('in-view'); });
       return;
@@ -537,8 +676,39 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.1 });
     items.forEach(function(el){ obs.observe(el); });
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    revealVisible();
+  })();
+
+  // Lightbox for dashboard previews
+  (function(){
+    var lightbox = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var caption = document.getElementById('lightbox-caption');
+    var closeBtn = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.preview-thumb').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        img.src = btn.getAttribute('data-src');
+        img.alt = btn.getAttribute('data-caption');
+        caption.textContent = btn.getAttribute('data-caption');
+        lightbox.classList.add('open');
+      });
+    });
+
+    function close(){
+      lightbox.classList.remove('open');
+      img.src = '';
+    }
+    closeBtn.addEventListener('click', close);
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && lightbox.classList.contains('open')) close();
+    });
   })();
 </script>
 
